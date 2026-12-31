@@ -1,0 +1,73 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Use the device's actual width so the mobile CSS rules take effect. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GitHub User Explorer</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <a class="brand" href="./" aria-label="RepoScope home">
+            <svg viewBox="0 0 36 36" aria-hidden="true">
+                <circle cx="18" cy="18" r="17" fill="currentColor"/>
+                <path d="M27 8 21 21 9 28 15 15Z" fill="white"/>
+                <circle cx="18" cy="18" r="2.4" fill="currentColor"/>
+            </svg>
+            RepoScope
+        </a>
+        <a href="https://github.com/" target="_blank" rel="noopener">GitHub ↗</a>
+    </header>
+
+    <main>
+        <div class="intro">
+            <h1>GitHub User <span>Explorer</span></h1>
+            <p>Find developers and explore their public repositories.</p>
+        </div>
+
+        <form id="search-form">
+            <!-- The label stays available to screen readers when the placeholder disappears. -->
+            <label class="sr-only" for="username">GitHub username</label>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+            </svg>
+            <input id="username" type="text" placeholder="Enter a GitHub username" required
+                   autocomplete="off" autocapitalize="none" spellcheck="false">
+            <button id="search-button" type="submit">Search</button>
+        </form>
+        <div id="examples">
+            Try
+            <button type="button">octocat</button>
+            <button type="button">torvalds</button>
+            <button type="button">gaearon</button>
+        </div>
+        <div class="feedback">
+            <div id="loader" hidden></div>
+            <p id="status" role="status"></p>
+        </div>
+
+        <!-- Only show repository controls after a successful profile lookup. -->
+        <section id="user-profile" aria-label="User profile"></section>
+        <section id="results" hidden aria-labelledby="repo-heading">
+            <div class="toolbar">
+                <h2 id="repo-heading">Repositories</h2>
+                <label class="sr-only" for="repo-filter">Filter repositories on this page</label>
+                <input type="search" id="repo-filter" placeholder="Filter this page">
+                <label class="sr-only" for="repo-sort">Sort repositories</label>
+                <select id="repo-sort">
+                    <option value="full_name">Name (A–Z)</option>
+                    <option value="updated">Last updated</option>
+                </select>
+            </div>
+            <div id="repositories"></div>
+            <nav id="repo-navigation" aria-label="Repository pages">
+                <button id="prev-repos" disabled>Previous</button>
+                <span id="repo-page" aria-live="polite"></span>
+                <button id="next-repos" disabled>Next</button>
+            </nav>
+        </section>
+    </main>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
