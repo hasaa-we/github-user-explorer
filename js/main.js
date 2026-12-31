@@ -169,6 +169,16 @@ function displayRepos(repos) {
             makeElement("span", repo.language || "Language not specified", "language"),
             makeElement("span", `☆ ${repo.stargazers_count.toLocaleString()} stars`)
         );
+        // GitHub includes the optional Website field in each repository response.
+        // Only allow web links because repository owners supply this value.
+        if (URL.canParse(repo.homepage)) {
+            const website = new URL(repo.homepage);
+            if (website.protocol === "https:" || website.protocol === "http:") {
+                const siteLink = makeLink("Live site ↗", website.href);
+                siteLink.setAttribute("aria-label", `Live site for ${repo.name} (opens in a new tab)`);
+                meta.append(siteLink);
+            }
+        }
         article.append(heading, description, meta);
         userRepo.append(article);
     });
