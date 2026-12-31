@@ -98,6 +98,14 @@ function setLoading(message) {
     nextReposBtn.disabled = busy || currentPage >= totalPages;
 }
 
+// Replace the current URL so typing a username doesn't fill the browser history.
+function setProfileUrl(username) {
+    const url = new URL(window.location.href);
+    if (username) url.searchParams.set("user", username);
+    else url.searchParams.delete("user");
+    if (url.href !== window.location.href) history.replaceState(history.state, "", url);
+}
+
 function clearResults() {
     currentUsername = "";
     currentPage = 1;
@@ -117,6 +125,7 @@ searchForm.addEventListener("submit", async function (event) {
     clearTimeout(timerId);
     const username = usernameInput.value.trim();
     const id = ++searchId;
+    setProfileUrl(username);
     if (!username) {
         clearResults();
         displayError(new Error("Please enter a username."));
@@ -131,6 +140,7 @@ searchForm.addEventListener("submit", async function (event) {
         if (id !== searchId) return;
         clearResults();
         currentUsername = user.login;
+        setProfileUrl(currentUsername);
         totalPages = Math.ceil(user.public_repos / reposPerPage);
         displayUserInfo(user);
         document.body.classList.add("has-user");
@@ -223,6 +233,7 @@ usernameInput.addEventListener("input", function () {
     clearTimeout(timerId);
     if (!usernameInput.value.trim()) {
         searchId++;
+        setProfileUrl("");
         clearResults();
         statusMessage.classList.remove("error");
         setLoading("");
@@ -238,3 +249,10 @@ examples.addEventListener("click", function (event) {
     searchForm.requestSubmit();
     usernameInput.focus();
 });
+
+// Reuse the normal search flow for a shared profile link.
+const sharedUser = new URLSearchParams(window.location.search).get("user")?.trim();
+if (sharedUser) {
+    usernameInput.value = sharedUser;
+    searchForm.requestSubmit();
+}

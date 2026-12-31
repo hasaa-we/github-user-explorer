@@ -4,6 +4,8 @@ Explore public GitHub profiles and repositories by username. Built with vanilla 
 
 ## Features
 
+- Share a profile by copying the URL after a search. [Explore Hasan Atwi's repositories](https://github-user-explorer-jet.vercel.app/?user=hasaa-we).
+
 - Search after a brief typing pause or submit immediately with Enter.
 - View profile details, follower counts and public repository links.
 - Sort by name or recent updates, browse five repositories per page and filter the current page by name.
